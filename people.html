@@ -576,6 +576,103 @@
         transform:none;
       }
     }
+
+    /* =========================
+       OPEN POSITIONS / ALUMNI
+    ========================== */
+
+    .hiring-card{
+      border:1px dashed rgba(47,92,255,.35);
+      background:linear-gradient(180deg, #fff, #f7f9ff);
+    }
+
+    .hiring-visual{
+      display:flex;
+      min-height:180px;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      gap:14px;
+      padding:24px;
+      color:var(--muted);
+      font-size:16px;
+      font-weight:800;
+      border-bottom:1px solid rgba(17,24,39,.06);
+      background:
+        radial-gradient(420px 220px at 15% 0%, rgba(47,92,255,.13), transparent 75%),
+        radial-gradient(420px 220px at 90% 15%, rgba(109,40,217,.11), transparent 75%),
+        var(--bg2);
+    }
+
+    .hiring-symbol{
+      display:grid;
+      place-items:center;
+      width:84px;
+      height:84px;
+      color:var(--accent);
+      background:rgba(255,255,255,.85);
+      border:1px solid rgba(47,92,255,.15);
+      border-radius:26px;
+      box-shadow:var(--shadow2);
+    }
+
+    .hiring-links{
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:16px;
+      margin-top:18px;
+      font-size:14px;
+      font-weight:850;
+    }
+
+    .hiring-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 15px;
+      border:1px solid rgba(47,92,255,.22);
+      border-radius:999px;
+      background:var(--accentSoft);
+    }
+
+    .alumni-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:18px;
+    }
+
+    .alumni-card{
+      padding:20px;
+      border:1px solid rgba(17,24,39,.08);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.92);
+      box-shadow:var(--shadow2);
+    }
+
+    .alumni-name{
+      margin:0 0 4px;
+      font-size:21px;
+      font-weight:900;
+      line-height:1.3;
+    }
+
+    .alumni-former{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      font-weight:750;
+    }
+
+    @media (max-width:980px){
+      .alumni-grid{ grid-template-columns:1fr; }
+    }
+
+    @media (max-width:560px){
+      .alumni-card{ padding:16px; }
+      .hiring-visual{ min-height:150px; }
+    }
+
   </style>
 </head>
 
@@ -774,49 +871,36 @@
 
       <div class="team-grid">
 
-        <!-- 1) Wenjun Shuai -->
+        <!-- 1) Yunxiu Zhao -->
 
         <article class="person-card">
           <div class="person-frame">
             <img
               class="person-photo"
-              src="assets/people/Wenjun.jpg"
-              alt="Wenjun Shuai"
+              src="assets/people/Yunxiu.jpg"
+              alt="Yunxiu Zhao"
             />
           </div>
 
           <div class="person-body">
             <div class="person-top">
-              <h3 class="person-name">
-                Wenjun Shuai (帅文君)
-              </h3>
-
-              <p class="person-role">
-                Engineer
-              </p>
+              <h3 class="person-name">Yunxiu Zhao (赵云秀)</h3>
+              <p class="person-role">Postdoctoral Researcher</p>
             </div>
 
             <div class="person-meta">
               <b>Education:</b>
-              M.S. · South China Normal University
+              Ph.D. · Chungbuk National University, South Korea
+            </div>
+
+            <div class="person-meta">
+              <b>Previous Research Experience:</b>
+              Postdoctoral Researcher · Westlake University, China
             </div>
 
             <div class="pill-row">
-              <span class="pill">
-                Optomechanical and Electronic Integration
-              </span>
-
-              <span class="pill">
-                Data Processing
-              </span>
-
-              <span class="pill">
-                Ultrafast Terahertz Spectroscopy
-              </span>
-
-              <span class="pill">
-                Theoretical Modeling
-              </span>
+              <span class="pill">Ultrafast Terahertz Spectroscopy</span>
+              <span class="pill">Magnetic Materials</span>
             </div>
           </div>
         </article>
@@ -948,134 +1032,74 @@
           </div>
         </article>
 
-        <!-- 5) Zhuoyi Wang -->
+        <!-- 5) Open positions -->
 
-        <article class="person-card">
-          <div class="person-frame">
-            <img
-              class="person-photo"
-              src="assets/people/Zhuoyi.jpg"
-              alt="Zhuoyi Wang"
-            />
+        <article class="person-card last-person hiring-card">
+          <div class="hiring-visual" aria-hidden="true">
+            <div class="hiring-symbol">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="18" cy="15" r="7" />
+                <path d="M5 38v-3a13 13 0 0 1 26 0v3M36 17v14M29 24h14" />
+              </svg>
+            </div>
+            <span>Join our team</span>
           </div>
 
           <div class="person-body">
             <div class="person-top">
-              <h3 class="person-name">
-                Zhuoyi Wang (汪卓毅)
-              </h3>
-
-              <p class="person-role">
-                Jointly Supervised Ph.D. Student
-              </p>
+              <h3 class="person-name">We're hiring!</h3>
+              <p class="person-role">Open Positions</p>
             </div>
 
             <div class="person-meta">
-              <b>Education:</b>
-              B.S. · Jilin University
-            </div>
-
-            <div class="person-meta">
-              <b>Collaborators:</b>
-              Prof. Chaoyang Liu, Jilin University /
-              Prof. Hai I. Wang, Utrecht University
+              We welcome prospective direct-entry Ph.D. students (2027 intake),
+              visiting and jointly supervised students, and postdoctoral researchers.
+              For postdoctoral positions, experience in device fabrication and
+              low-temperature electronic transport is particularly welcome.
             </div>
 
             <div class="pill-row">
-              <span class="pill">
-                Ultrafast Terahertz Spectroscopy
-              </span>
+              <span class="pill">Ph.D. Students</span>
+              <span class="pill">Jointly Supervised Students</span>
+              <span class="pill">Postdoctoral Researchers</span>
+            </div>
 
-              <span class="pill">
-                Charge-Carrier Dynamics in
-                Two-Dimensional Organic Crystals
-              </span>
+            <div class="hiring-links">
+              <a class="hiring-link" href="contact.html">Get in touch <span aria-hidden="true">→</span></a>
+              <a href="mailto:thz_zheng@163.com">Email us</a>
             </div>
           </div>
         </article>
 
-        <!-- 6) Guangpeng Zhu -->
+      </div>
+    </section>
 
-        <article class="person-card">
-          <div class="person-frame">
-            <img
-              class="person-photo"
-              src="assets/people/Guangpeng.jpg"
-              alt="Guangpeng Zhu"
-            />
-          </div>
+    <div class="section-gap"></div>
 
-          <div class="person-body">
-            <div class="person-top">
-              <h3 class="person-name">
-                Guangpeng Zhu (朱广朋)
-              </h3>
+    <!-- =========================
+         ALUMNI PANEL
+    ========================== -->
 
-              <p class="person-role">
-                Postdoctoral Researcher
-              </p>
-            </div>
+    <section class="panel" aria-labelledby="alumni-heading">
+      <h2 class="section-title" id="alumni-heading">Alumni</h2>
 
-            <div class="person-meta">
-              <b>Education:</b>
-              Ph.D. · Macau University of Science and Technology
-            </div>
-
-            <div class="pill-row">
-              <span class="pill">
-                Electronic Transport in Devices
-              </span>
-
-              <span class="pill">
-                Transient Absorption Spectroscopy
-              </span>
-
-              <span class="pill">
-                Ultrafast Terahertz Spectroscopy
-              </span>
-            </div>
-          </div>
+      <div class="alumni-grid">
+        <article class="alumni-card">
+          <h3 class="alumni-name">Zhuoyi Wang (汪卓毅)</h3>
+          <p class="alumni-former">Former Jointly Supervised Ph.D. Student</p>
+          <p class="person-meta"><b>Current Position:</b><br />
+            Ph.D. Student · Utrecht University, the Netherlands
+          </p>
+          <p class="person-meta"><b>Research Group:</b> Prof. Hai I. Wang</p>
         </article>
 
-        <!-- 7) Junhui Huang -->
-
-        <article class="person-card last-person">
-          <div class="person-frame">
-            <img
-              class="person-photo"
-              src="assets/people/Tianyi.jpg"
-              alt="Junhui Huang"
-            />
-          </div>
-
-          <div class="person-body">
-            <div class="person-top">
-              <h3 class="person-name">
-                Junhui Huang (黄俊辉)
-              </h3>
-
-              <p class="person-role">
-                Research Assistant (RA)
-              </p>
-            </div>
-
-            <div class="person-meta">
-              <b>Current Institution:</b>
-              Undergraduate · Imperial College London
-            </div>
-
-            <div class="pill-row">
-              <span class="pill">
-                Micro- and Nanofabrication
-              </span>
-
-              <span class="pill">
-                Terahertz Spectroscopy
-              </span>
-            </div>
-          </div>
+        <article class="alumni-card">
+          <h3 class="alumni-name">Junhui Huang (黄俊辉)</h3>
+          <p class="alumni-former">Former Research Assistant (RA)</p>
+          <p class="person-meta"><b>Current Position:</b><br />
+            Ph.D. Student · Imperial College London, UK
+          </p>
         </article>
-
       </div>
     </section>
 
