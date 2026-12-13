@@ -3,399 +3,148 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-
   <title>News | THz Electrodynamics Lab @ CAS AIR</title>
-
-  <meta
-    name="description"
-    content="News — THz Electrodynamics Lab @ CAS AIR"
-  />
-
+  <meta name="description" content="News — THz Electrodynamics Lab @ CAS AIR" />
   <!-- Site-wide unified navigation -->
   <link rel="stylesheet" href="nav.css" />
-
   <style>
     :root{
       --bg:#ffffff;
       --bg2:#f6f8fc;
-
       --text:#111827;
       --muted:#55627a;
       --line:rgba(17,24,39,.10);
-
       --shadow:0 16px 40px rgba(15,23,42,.10);
       --shadow2:0 10px 22px rgba(15,23,42,.08);
       --shadow3:0 22px 60px rgba(15,23,42,.12);
-
       --accent:#2f5cff;
       --accent2:#6d28d9;
-
       --radius:20px;
       --max:clamp(1080px, 92vw, 1360px);
       --pad:24px;
     }
-
-    *{
-      box-sizing:border-box;
-    }
-
-    html,
-    body{
-      min-height:100%;
-    }
-
+    *{ box-sizing:border-box; }
+    html, body{ min-height:100%; }
     body{
       margin:0;
-
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        "Noto Sans",
-        "PingFang SC",
-        "Microsoft Yahei",
-        sans-serif;
-
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,
+        "Noto Sans","PingFang SC","Microsoft Yahei",sans-serif;
       color:var(--text);
       line-height:1.7;
       overflow-x:hidden;
-
       background:
-        radial-gradient(
-          900px 420px at 10% 0%,
-          rgba(109,40,217,.08),
-          transparent 60%
-        ),
-        radial-gradient(
-          900px 460px at 90% 10%,
-          rgba(47,92,255,.10),
-          transparent 60%
-        ),
+        radial-gradient(900px 420px at 10% 0%, rgba(109,40,217,.08), transparent 60%),
+        radial-gradient(900px 460px at 90% 10%, rgba(47,92,255,.10), transparent 60%),
         linear-gradient(var(--bg), var(--bg));
     }
+    a{ color:var(--accent); text-decoration:none; }
+    a:hover{ text-decoration:underline; }
+    .container{ max-width:var(--max); margin:0 auto; padding:0 var(--pad); }
 
-    a{
-      color:var(--accent);
-      text-decoration:none;
-    }
+    /* PAGE HEADER */
+    .header{ padding:38px 0 22px; }
+    .header h1{ margin:0; font-size:52px; line-height:1.05; letter-spacing:-.8px; }
+    .header .sub{ max-width:980px; margin-top:16px; color:var(--muted); font-size:17px; line-height:1.7; }
 
-    a:hover{
-      text-decoration:underline;
-    }
-
-    .container{
-      max-width:var(--max);
-      margin:0 auto;
-      padding:0 var(--pad);
-    }
-
-    /* =========================
-       PAGE HEADER
-    ========================== */
-
-    .header{
-      padding:38px 0 22px;
-    }
-
-    .header h1{
-      margin:0;
-      font-size:52px;
-      line-height:1.05;
-      letter-spacing:-.8px;
-    }
-
-    .header .sub{
-      max-width:980px;
-      margin-top:16px;
-
-      color:var(--muted);
-      font-size:17px;
-      line-height:1.7;
-    }
-
-    /* =========================
-       NEWS PANEL
-    ========================== */
-
+    /* NEWS PANEL */
     .panel{
       padding:26px;
-
-      background:
-        linear-gradient(
-          180deg,
-          rgba(255,255,255,.94),
-          rgba(246,248,252,.94)
-        );
-
+      background:linear-gradient(180deg,rgba(255,255,255,.94),rgba(246,248,252,.94));
       border:1px solid rgba(17,24,39,.08);
       border-radius:calc(var(--radius) + 10px);
       box-shadow:var(--shadow);
     }
-
     .section-title{
-      display:flex;
-      align-items:center;
-      gap:12px;
-
+      display:flex; align-items:center; gap:12px;
       margin:0 0 20px;
-
-      font-size:25px;
-      font-weight:900;
-      line-height:1.3;
-      letter-spacing:-.3px;
+      font-size:25px; font-weight:900; line-height:1.3; letter-spacing:-.3px;
     }
-
     .section-title::after{
-      content:"";
-
-      width:150px;
-      height:4px;
-      border-radius:999px;
-
-      background:
-        linear-gradient(
-          90deg,
-          rgba(47,92,255,.78),
-          rgba(109,40,217,.58)
-        );
+      content:""; width:150px; height:4px; border-radius:999px;
+      background:linear-gradient(90deg,rgba(47,92,255,.78),rgba(109,40,217,.58));
     }
 
-    /* =========================
-       NEWS LIST
-    ========================== */
-
-    .news-list{
-      display:flex;
-      flex-direction:column;
-      gap:14px;
-    }
-
+    /* NEWS LIST */
+    .news-list{ display:flex; flex-direction:column; gap:14px; }
     .news-item{
-      display:flex;
-      align-items:baseline;
-      gap:14px;
-
+      display:flex; align-items:baseline; gap:14px;
       padding:20px 22px;
-
       background:rgba(255,255,255,.92);
       border:1px solid rgba(17,24,39,.08);
       border-radius:18px;
       box-shadow:var(--shadow2);
-
-      transition:
-        transform .18s ease,
-        box-shadow .18s ease,
-        border-color .18s ease;
+      transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
     }
-
     .news-item:hover{
       transform:translateY(-2px);
       box-shadow:var(--shadow3);
       border-color:rgba(47,92,255,.22);
     }
-
     .news-date{
-      flex:0 0 auto;
-
-      color:var(--accent);
-      font-size:18px;
-      font-weight:900;
-      line-height:1.6;
-      white-space:nowrap;
+      flex:0 0 auto; color:var(--accent); font-size:18px;
+      font-weight:900; line-height:1.6; white-space:nowrap;
     }
-
     .news-separator{
-      flex:0 0 auto;
-
-      color:rgba(85,98,122,.58);
-      font-size:20px;
-      font-weight:900;
-      line-height:1.5;
+      flex:0 0 auto; color:rgba(85,98,122,.58); font-size:20px;
+      font-weight:900; line-height:1.5;
     }
+    .news-text{ margin:0; color:var(--text); font-size:18px; font-weight:560; line-height:1.65; }
 
-    .news-text{
-      margin:0;
-
-      color:var(--text);
-      font-size:18px;
-      font-weight:560;
-      line-height:1.65;
-    }
-
-    /* =========================
-       CONTACT CARD
-    ========================== */
-
+    /* CONTACT CARD */
     .contact-card{
-      display:flex;
-      align-items:flex-start;
-      gap:14px;
-
-      margin-top:20px;
-      padding:20px 22px;
-
+      display:flex; align-items:flex-start; gap:14px;
+      margin-top:20px; padding:20px 22px;
       background:rgba(255,255,255,.88);
       border:1px solid rgba(17,24,39,.08);
-      border-radius:18px;
-      box-shadow:var(--shadow2);
+      border-radius:18px; box-shadow:var(--shadow2);
     }
-
     .contact-dot{
-      width:12px;
-      height:12px;
-      margin-top:8px;
-      flex:0 0 auto;
-
+      width:12px; height:12px; margin-top:8px; flex:0 0 auto;
       border-radius:999px;
-
-      background:
-        linear-gradient(
-          135deg,
-          rgba(47,92,255,.78),
-          rgba(109,40,217,.58)
-        );
-
+      background:linear-gradient(135deg,rgba(47,92,255,.78),rgba(109,40,217,.58));
       box-shadow:0 12px 22px rgba(47,92,255,.14);
     }
+    .contact-card h2{ margin:0 0 6px; font-size:19px; font-weight:900; line-height:1.4; letter-spacing:-.2px; }
+    .contact-card p{ margin:0; color:var(--muted); font-size:16.5px; line-height:1.75; }
 
-    .contact-card h2{
-      margin:0 0 6px;
+    /* FOOTER */
+    footer{ margin-top:26px; padding:18px 0 34px; color:var(--muted); font-size:14px; border-top:1px solid var(--line); }
+    .foot{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
 
-      font-size:19px;
-      font-weight:900;
-      line-height:1.4;
-      letter-spacing:-.2px;
-    }
-
-    .contact-card p{
-      margin:0;
-
-      color:var(--muted);
-      font-size:16.5px;
-      line-height:1.75;
-    }
-
-    /* =========================
-       FOOTER
-    ========================== */
-
-    footer{
-      margin-top:26px;
-      padding:18px 0 34px;
-
-      color:var(--muted);
-      font-size:14px;
-
-      border-top:1px solid var(--line);
-    }
-
-    .foot{
-      display:flex;
-      flex-wrap:wrap;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-    }
-
-    /* =========================
-       RESPONSIVE
-    ========================== */
-
+    /* RESPONSIVE */
     @media (max-width:780px){
-      :root{
-        --pad:18px;
-      }
-
-      .header{
-        padding-top:30px;
-      }
-
-      .header h1{
-        font-size:42px;
-      }
-
-      .header .sub{
-        font-size:16px;
-      }
-
-      .panel{
-        padding:18px;
-      }
-
-      .section-title{
-        font-size:22px;
-      }
-
-      .news-item{
-        display:block;
-        padding:17px 18px;
-      }
-
-      .news-date,
-      .news-separator,
-      .news-text{
-        display:inline;
-      }
-
-      .news-date{
-        font-size:16.5px;
-      }
-
-      .news-separator{
-        margin:0 5px;
-        font-size:18px;
-      }
-
-      .news-text{
-        font-size:16.5px;
-      }
-
-      .contact-card{
-        padding:17px 18px;
-      }
+      :root{ --pad:18px; }
+      .header{ padding-top:30px; }
+      .header h1{ font-size:42px; }
+      .header .sub{ font-size:16px; }
+      .panel{ padding:18px; }
+      .section-title{ font-size:22px; }
+      .news-item{ display:block; padding:17px 18px; }
+      .news-date,.news-separator,.news-text{ display:inline; }
+      .news-date{ font-size:16.5px; }
+      .news-separator{ margin:0 5px; font-size:18px; }
+      .news-text{ font-size:16.5px; }
+      .contact-card{ padding:17px 18px; }
     }
-
     @media (max-width:480px){
-      .header h1{
-        font-size:38px;
-      }
-
-      .section-title::after{
-        width:90px;
-      }
+      .header h1{ font-size:38px; }
+      .section-title::after{ width:90px; }
     }
   </style>
 </head>
-
 <body data-page="news">
-
   <!-- Unified navigation injection placeholder -->
   <div id="site-nav"></div>
-
   <main class="container">
-
-    <!-- =========================
-         PAGE HEADER
-    ========================== -->
-
     <header class="header">
       <h1>News</h1>
-
       <div class="sub">
         Updates from the lab — publications, milestones, talks,
         new members, and opportunities.
       </div>
     </header>
-
-    <!-- =========================
-         NEWS PANEL
-    ========================== -->
-
     <section class="panel">
       <h2 class="section-title">Latest News</h2>
-
       <!--
         IMPORTANT:
         The homepage automatically reads news from this list.
@@ -407,62 +156,71 @@
 
         There is no need to edit news-snippet.html or news.json.
       -->
-
       <div class="news-list" id="news-source">
-
         <!-- 1. Latest news -->
         <article class="news-item">
-          <time class="news-date" datetime="2026-07">
-            July 2026
+          <time class="news-date" datetime="2026-12">
+            December 2026
           </time>
-
           <span class="news-separator">·</span>
-
           <p class="news-text">
-            Welcome Tianyi Zhang, our new doctoral student from
-            Harbin Institute of Technology!
+            Welcome Dr. Yunxiu Zhao, our new postdoctoral researcher!
+            Yunxiu received a Ph.D. from Chungbuk National University,
+            South Korea, and previously worked as a postdoctoral researcher
+            at Westlake University. Yunxiu will focus on terahertz spectroscopy
+            of magnetic materials.
           </p>
         </article>
-
         <!-- 2 -->
         <article class="news-item">
           <time class="news-date" datetime="2026-07">
             July 2026
           </time>
-
           <span class="news-separator">·</span>
-
+          <p class="news-text">
+            Welcome Tianyi Zhang, our new doctoral student from
+            Harbin Institute of Technology!
+          </p>
+        </article>
+        <!-- 3 -->
+        <article class="news-item">
+          <time class="news-date" datetime="2026-07">
+            July 2026
+          </time>
+          <span class="news-separator">·</span>
           <p class="news-text">
             Welcome Junhui Huang, our new undergraduate visiting student
             from Imperial College London!
           </p>
         </article>
-
-        <!-- 3 -->
+        <!-- 4 -->
         <article class="news-item">
           <time class="news-date" datetime="2026-06">
             June 2026
           </time>
-
           <span class="news-separator">·</span>
-
+          <p class="news-text">
+            Welcome Zihui Lu and Zehuai Huang to our lab! Zihui joins us
+            from Beijing University of Posts and Telecommunications,
+            and Zehuai from the University of Electronic Science and Technology of China.
+          </p>
+        </article>
+        <!-- 5 -->
+        <article class="news-item">
+          <time class="news-date" datetime="2026-06">
+            June 2026
+          </time>
+          <span class="news-separator">·</span>
           <p class="news-text">
             Welcome to UNIQUE Lab!
           </p>
         </article>
-
       </div>
-
-      <!-- =========================
-           CONTACT
-      ========================== -->
-
+      <!-- CONTACT -->
       <div class="contact-card">
         <div class="contact-dot"></div>
-
         <div>
           <h2>Connect with us</h2>
-
           <p>
             For research collaborations, visiting opportunities,
             or joining the lab, please contact
@@ -473,34 +231,19 @@
         </div>
       </div>
     </section>
-
     <div style="height:26px"></div>
   </main>
-
-  <!-- =========================
-       FOOTER
-  ========================== -->
-
   <footer>
     <div class="container">
       <div class="foot">
-        <div>
-          © <span id="y"></span>
-        </div>
-
-        <div>
-          <a href="contact.html">Contact</a>
-        </div>
+        <div>© <span id="y"></span></div>
+        <div><a href="contact.html">Contact</a></div>
       </div>
     </div>
   </footer>
-
   <script src="nav.js"></script>
-
   <script>
-    document.getElementById("y").textContent =
-      new Date().getFullYear();
+    document.getElementById("y").textContent = new Date().getFullYear();
   </script>
-
 </body>
 </html>
